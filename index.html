@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versalo: translate your Shopify store into 30 languages</title>
+<meta name="description" content="Versalo translates your Shopify products, menus and checkout texts into 30 languages in one click. Starter plan, $19 a month.">
+<link rel="canonical" href="https://matheusdiamantino.github.io/versalo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matheusdiamantino.github.io/versalo/">
+<meta property="og:title" content="Sell in 30 languages by Friday">
+<meta property="og:description" content="Translate your Shopify store into 30 languages in one click.">
+<meta property="og:image" content="https://matheusdiamantino.github.io/versalo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a35d9'/%3E%3Cpath d='M9 9l7 15 7-15' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<script>window.dataLayer = window.dataLayer || [];</script>
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(font.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ink:#17133a;--soft:#575276;--line:#dcd9ee;--brand:#4a35d9;--night:#130c38;--lilac:#b9a8ff;--bg:#f7f6fd;--bad:#b3203a;--good:#116149}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:1.0625rem/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+.wrap{max-width:1140px;margin-inline:auto;padding-inline:20px}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.75rem,7.4vw,5.4rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:750}
+h3{font-size:1.25rem;line-height:1.3}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #8f7dff;outline-offset:3px}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;padding:15px 24px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#3825b8}
+.top{background:var(--night);color:#fff}
+.top .btn{background:var(--lilac);color:var(--night)}
+.top .btn:hover{background:#d2c7ff}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+header a{color:#fff;padding:8px 0}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:-.03em}
+.hero{display:grid;gap:12px;padding-block:32px 40px}
+.hero p{font-size:1.2rem;color:#cfc8f3;margin:22px 0 30px;max-width:34ch}
+.stage{position:relative;min-width:0}
+#globe{height:min(104vw,430px);margin-inline:-20px;touch-action:pan-y;cursor:grab;background:radial-gradient(circle at 50% 50%,#33248a 0,#1f1458 34%,transparent 62%)}
+#globe:active{cursor:grabbing}
+canvas{display:block;opacity:0;transition:opacity .6s}
+.on canvas{opacity:1}
+#pause,#pause2{position:absolute;right:0;bottom:0;background:none;border:1px solid #5d50a8;border-radius:9px;color:#cfc8f3;padding:9px 13px;font-size:.9rem;cursor:pointer}
+#pause2{right:10px;bottom:10px;border-color:#a8a2cc;color:var(--soft);background:#fff}
+.demo{display:grid;gap:44px;padding-block:88px}
+.demo>*{min-width:0}
+.demo p.lead{color:var(--soft);margin:16px 0 26px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{background:#fff;border:1px solid #a8a2cc;border-radius:10px;padding:10px 15px;cursor:pointer}
+.chips button:hover{border-color:var(--brand)}
+.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#product{width:min(100%,430px);margin-inline:auto;background:#fff;border-radius:22px;padding:16px;box-shadow:0 30px 60px -30px #2a1c7a66}
+.view{position:relative;border-radius:12px;background:radial-gradient(circle at 50% 40%,#f2f4ff,#cdd8ff);overflow:hidden}
+#model{position:relative;height:360px;touch-action:pan-y;cursor:grab}
+#model:active{cursor:grabbing}
+#globe{position:relative}
+#globe img,#model img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
+#globe canvas,#model canvas{position:absolute;inset:0}
+#globe.on img,#model.on img{opacity:0}
+[hidden]{display:none!important}
+#p-copy{padding:18px 6px 6px;min-height:172px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px #a8a2cc;cursor:pointer;padding:0}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#p-name{font-weight:750;font-size:1.3rem;line-height:1.25}
+#p-text{color:var(--soft);margin:6px 0 16px}
+#p-cta{display:block;background:var(--ink);color:#fff;font-weight:650;text-align:center;border-radius:10px;padding:12px}
+.benefits{background:#fff;padding-block:88px;border-block:1px solid var(--line)}
+.grid{display:grid;gap:36px;margin-top:44px}
+.benefit{border-top:3px solid var(--brand);padding-top:18px}
+.benefit p{color:var(--soft);margin-top:8px}
+.buy{display:grid;gap:28px;padding-block:88px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.card h2{font-size:2rem}
+.plan{background:var(--night);border-color:var(--night);color:#fff}
+.price{font-size:4.4rem;line-height:1.1;font-weight:800;letter-spacing:-.05em;margin:18px 0}
+.price small{font-size:1.05rem;font-weight:500;letter-spacing:0;color:#cfc8f3}
+.plan ul{margin:0;padding-left:20px;color:#cfc8f3}
+.plan li{margin:8px 0}
+label{display:block;font-weight:650;margin:18px 0 6px}
+input{width:100%;background:#fff;padding:13px 14px;border:1px solid #8b86a8;border-radius:10px}
+input[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:.95rem;margin-top:6px}
+.err:empty{display:none}
+form .btn{width:100%;margin-top:22px}
+.ok:not(:empty){margin-top:14px}
+.ok{color:var(--good);font-size:1.15rem;font-weight:650}
+footer{padding-block:28px;color:var(--soft);font-size:.95rem;border-top:1px solid var(--line)}
+@media(min-width:860px){.hero{grid-template-columns:1fr 1.05fr;align-items:center;padding-block:24px 64px}#globe{height:560px;margin-inline:0}.demo{grid-template-columns:1.1fr 1fr;align-items:center;padding-block:130px}.grid{grid-template-columns:repeat(3,1fr)}.buy{grid-template-columns:1fr 1.15fr;padding-block:120px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top">
+<header class="wrap"><span class="logo">Versalo</span><a href="#signup">Sign up</a></header>
+<section class="wrap hero">
+<div>
+<h1>Sell in 30 languages by Friday</h1>
+<p>Versalo translates your whole Shopify store in one click, so new customers can read it before they buy.</p>
+<a class="btn" href="#signup">Translate my store</a>
+</div>
+<div class="stage">
+<div id="globe" role="img" aria-label="A 3D dress with the words Buy now in 30 languages moving around it"><img src="img/hero.webp" alt="" width="900" height="900"></div>
+<button id="pause" type="button" aria-pressed="false" hidden>Pause motion</button>
+</div>
+</section>
+</div>
+<main>
+<section class="wrap demo">
+<div>
+<h2>Same clothes, new customer</h2>
+<p class="lead">Pick a language and a product. The name, the text and even the print on the T&#8209;shirt change with it.</p>
+<div class="chips" role="group" aria-label="Language of the product card">
+<button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+<button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+<button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+<button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
+<button type="button" data-lang="pt" lang="pt" aria-pressed="false">Português</button>
+<button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+<button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+</div>
+<div class="chips pick" role="group" aria-label="Product">
+<button type="button" data-piece="dress" aria-pressed="true">Dress</button>
+<button type="button" data-piece="shirt" aria-pressed="false">T-shirt</button>
+<button type="button" data-piece="cap" aria-pressed="false">Cap</button>
+</div>
+<div class="pick" id="colors" role="group" aria-label="Color" hidden>
+<button class="swatch" type="button" data-color="#6a55f2 #cabfff" style="background:#6a55f2" aria-label="Violet" aria-pressed="true"></button>
+<button class="swatch" type="button" data-color="#2f7bea #cfe2ff" style="background:#2f7bea" aria-label="Blue" aria-pressed="false"></button>
+<button class="swatch" type="button" data-color="#e8577e #ffd3df" style="background:#e8577e" aria-label="Pink" aria-pressed="false"></button>
+<button class="swatch" type="button" data-color="#2b2748 #9d93d6" style="background:#2b2748" aria-label="Ink" aria-pressed="false"></button>
+</div>
+</div>
+<div id="product">
+<div class="view"><div id="model" role="img" aria-label="3D model of the chosen product. Drag to turn it.">
+<img src="img/dress.webp" alt="" width="720" height="720" loading="lazy"></div><button id="pause2" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+<div id="p-copy" lang="en" aria-live="polite"><p id="p-name">Linen summer dress</p><p id="p-text">Light, soft and easy to wash.</p><span id="p-cta">Add to cart</span></div>
+</div>
+</section>
+<section class="benefits">
+<div class="wrap">
+<h2>Your store, ready for new markets</h2>
+<div class="grid">
+<div class="benefit"><h3>One click, whole store</h3><p>Products, menus and pages are translated together. You do not copy text from one tab to another.</p></div>
+<div class="benefit"><h3>You keep the final word</h3><p>Change any translation when a product name or a phrase needs your own voice.</p></div>
+<div class="benefit"><h3>New products included</h3><p>Add a product in your main language and Versalo prepares the other versions for you.</p></div>
+</div>
+</div>
+</section>
+<section class="wrap buy" id="signup">
+<div class="card plan">
+<h2>Starter</h2>
+<p class="price">$19<small>/month</small></p>
+<ul><li>One Shopify store</li><li>All 30 languages</li><li>Edit every translation</li></ul>
+</div>
+<div class="card">
+<h2>Start with your store</h2>
+<form id="form" novalidate>
+<label for="name">Name</label>
+<input id="name" name="name" autocomplete="name" aria-describedby="name-err">
+<p class="err" id="name-err"></p>
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err">
+<p class="err" id="email-err"></p>
+<button class="btn">Sign up for Starter</button>
+</form>
+<p class="ok" id="ok" role="status" tabindex="-1"></p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Versalo is a fictional product, made for a work sample. This form does not send or store your data.</div></footer>
+<script>
+const form = document.getElementById('form');
+const fields = {
+  name: v => v ? '' : 'Enter your name.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter a valid email, like ana@store.com.'
+};
+function check(id) {
+  const input = document.getElementById(id);
+  const message = fields[id](input.value.trim());
+  document.getElementById(id + '-err').textContent = message;
+  input.setAttribute('aria-invalid', message ? 'true' : 'false');
+  return !message;
+}
+Object.keys(fields).forEach(id => document.getElementById(id).addEventListener('input', e => {
+  if (e.target.getAttribute('aria-invalid') === 'true') check(id);
+}));
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const wrong = Object.keys(fields).filter(id => !check(id));
+  if (wrong.length) { document.getElementById(wrong[0]).focus(); return; }
+  window.dataLayer.push({event: "generate_lead", plan: "starter"});
+  form.hidden = true;
+  const ok = document.getElementById('ok');
+  ok.textContent = 'You are signed up for Starter. Welcome to Versalo!';
+  ok.focus();
+});
+</script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
