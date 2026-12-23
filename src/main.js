@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
+gsap.ticker.lagSmoothing(0); // on a slow device the intro still ends on time
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];

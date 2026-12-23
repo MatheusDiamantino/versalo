@@ -129,8 +129,8 @@ export async function film(box, gsap, still) {
   let time = 0, since = 0, edited = false;
   const eye = new Vector3(), look = new Vector3();
   function frame() {
-    const w = box.clientWidth, h = box.clientHeight, tall = w / h < .95;
-    const far = tall ? cam.far : Math.max(1, 1.45 / (w / h));
+    const w = box.clientWidth, h = box.clientHeight, tall = innerWidth < 860 || w / h < .95;
+    const far = tall ? Math.max(1.15, cam.far * Math.min(1, .5 / (w / h) + .2)) : Math.max(1, 1.45 / (w / h));
     look.set(cam.lx, cam.ly, cam.lz);
     eye.set(cam.ex + mouse.x * .35, Math.max(.18, cam.ey - mouse.y * .2), cam.ez).sub(look).multiplyScalar(far).add(look);
     camera.position.copy(eye);
