@@ -6,49 +6,82 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- Shop card: piece, colour and language ----------
+// ---------- The store that changes language ----------
 const COPY = {
-  en: { cta: 'Add to cart', hi: 'Hello', dress: ['Linen summer dress', 'Light, soft and easy to wash.'], shirt: ['Cotton T-shirt', 'A simple fit for every day.'], cap: ['Classic cap', 'Shade for sunny days.'] },
-  es: { cta: 'Añadir al carrito', hi: 'Hola', dress: ['Vestido de verano de lino', 'Ligero, suave y fácil de lavar.'], shirt: ['Camiseta de algodón', 'Un corte sencillo para cada día.'], cap: ['Gorra clásica', 'Sombra para los días de sol.'] },
-  de: { cta: 'In den Warenkorb', hi: 'Hallo', dress: ['Sommerkleid aus Leinen', 'Leicht, weich und pflegeleicht.'], shirt: ['Baumwoll-T-Shirt', 'Ein schlichter Schnitt für jeden Tag.'], cap: ['Klassische Kappe', 'Schatten für sonnige Tage.'] },
-  fr: { cta: 'Ajouter au panier', hi: 'Bonjour', dress: ['Robe d’été en lin', 'Légère, douce et facile à laver.'], shirt: ['T-shirt en coton', 'Une coupe simple pour tous les jours.'], cap: ['Casquette classique', 'De l’ombre pour les jours de soleil.'] },
-  pt: { cta: 'Adicionar ao carrinho', hi: 'Olá', dress: ['Vestido de verão de linho', 'Leve, macio e fácil de lavar.'], shirt: ['Camiseta de algodão', 'Um corte simples para todo dia.'], cap: ['Boné clássico', 'Sombra para dias de sol.'] },
-  ja: { cta: 'カートに入れる', hi: 'こんにちは', dress: ['リネンのサマードレス', '軽くて柔らかく、洗濯も簡単。'], shirt: ['コットンTシャツ', '毎日着られるシンプルな形。'], cap: ['クラシックキャップ', '晴れた日の日よけに。'] },
-  ar: { cta: 'أضف إلى السلة', hi: 'مرحبا', dress: ['فستان صيفي من الكتان', 'خفيف وناعم وسهل الغسل.'], shirt: ['تيشيرت قطني', 'قصة بسيطة لكل يوم.'], cap: ['قبعة كلاسيكية', 'ظل للأيام المشمسة.'] }
+  en: { nav: ['New in', 'Clothing', 'Shoes', 'Bag'], cta: 'Add to bag', size: 'Size', hi: 'Hello', shoe: ['Everyday trainer', 'Light mesh and a soft sole, made for long walks.'], shirt: ['Heavy cotton T-shirt', 'Thick cotton with a loose, straight fit.'], dress: ['Summer jersey dress', 'Fitted at the waist, free in the skirt.'] },
+  es: { nav: ['Novedades', 'Ropa', 'Zapatos', 'Bolsa'], cta: 'Añadir a la bolsa', size: 'Talla', hi: 'Hola', shoe: ['Zapatilla de diario', 'Malla ligera y suela suave, para caminar mucho.'], shirt: ['Camiseta de algodón grueso', 'Algodón grueso con corte recto y suelto.'], dress: ['Vestido de punto de verano', 'Ajustado en la cintura, suelto en la falda.'] },
+  de: { nav: ['Neu', 'Kleidung', 'Schuhe', 'Tasche'], cta: 'In die Tasche', size: 'Größe', hi: 'Hallo', shoe: ['Sneaker für jeden Tag', 'Leichtes Mesh und weiche Sohle für lange Wege.'], shirt: ['T-Shirt aus fester Baumwolle', 'Feste Baumwolle, lockerer und gerader Schnitt.'], dress: ['Sommerkleid aus Jersey', 'Schmal an der Taille, weit im Rock.'] },
+  fr: { nav: ['Nouveautés', 'Vêtements', 'Chaussures', 'Panier'], cta: 'Ajouter au panier', size: 'Taille', hi: 'Bonjour', shoe: ['Basket de tous les jours', 'Maille légère et semelle souple, pour marcher longtemps.'], shirt: ['T-shirt en coton épais', 'Coton épais, coupe droite et ample.'], dress: ['Robe d’été en jersey', 'Ajustée à la taille, ample en bas.'] },
+  pt: { nav: ['Novidades', 'Roupas', 'Calçados', 'Sacola'], cta: 'Adicionar à sacola', size: 'Tamanho', hi: 'Olá', shoe: ['Tênis para o dia a dia', 'Malha leve e sola macia, para caminhar bastante.'], shirt: ['Camiseta de algodão encorpado', 'Algodão grosso, com corte reto e solto.'], dress: ['Vestido de malha de verão', 'Justo na cintura, solto na saia.'] },
+  ja: { nav: ['新着', 'ウェア', 'シューズ', 'バッグ'], cta: 'バッグに入れる', size: 'サイズ', hi: 'こんにちは', shoe: ['毎日のスニーカー', '軽いメッシュと柔らかいソール。長い散歩に。'], shirt: ['厚手コットンTシャツ', '厚手のコットン。ゆったりしたまっすぐな形。'], dress: ['夏のジャージードレス', '腰はすっきり、スカートはふんわり。'] },
+  ar: { nav: ['جديدنا', 'ملابس', 'أحذية', 'الحقيبة'], cta: 'أضف إلى الحقيبة', size: 'المقاس', hi: 'مرحبا', shoe: ['حذاء لكل يوم', 'قماش شبكي خفيف ونعل ناعم للمشي الطويل.'], shirt: ['تيشيرت قطن سميك', 'قطن سميك بقصة مستقيمة وواسعة.'], dress: ['فستان صيفي من الجيرسيه', 'ضيق عند الخصر وواسع في التنورة.'] }
 };
-const pick = { lang: 'en', piece: 'dress', color: ['#6a55f2', '#cabfff'] };
-const card = $('#p-copy');
-const parts = [$('#p-name'), $('#p-text'), $('#p-cta')];
+const pick = { lang: 'en', piece: 'shoe', shoe: '0', cloth: '#5b45ea' };
+const store = $('#store');
+const texts = $$('#store [data-t]');
 let shop = null;
 
 const press = (all, on) => all.forEach(b => b.setAttribute('aria-pressed', String(b === on)));
-function rewrite() {
-  const write = () => {
-    const c = COPY[pick.lang];
-    card.lang = pick.lang;
-    card.dir = pick.lang === 'ar' ? 'rtl' : 'ltr';
-    [...c[pick.piece], c.cta].forEach((t, i) => { parts[i].textContent = t; });
-    if (shop) shop.write(c.hi);
-  };
-  gsap.killTweensOf(parts);
-  if (still) return write();
-  gsap.timeline()
-    .to(parts, { yPercent: -60, opacity: 0, duration: .18, stagger: .04, ease: 'power2.in' })
-    .add(write)
-    .fromTo(parts, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .4, stagger: .06, ease: 'power3.out' });
+function fill() {
+  const c = COPY[pick.lang], [name, text] = c[pick.piece];
+  const v = { n0: c.nav[0], n1: c.nav[1], n2: c.nav[2], n3: c.nav[3], name, text, size: c.size, cta: c.cta };
+  store.lang = pick.lang;
+  store.dir = pick.lang === 'ar' ? 'rtl' : 'ltr';
+  texts.forEach(e => { e.textContent = v[e.dataset.t]; });
+  if (shop) shop.write(c.hi);
 }
-const langs = $$('[data-lang]'), pieces = $$('[data-piece]'), colors = $$('[data-color]');
+function rewrite() {
+  gsap.killTweensOf(texts);
+  if (still) return fill();
+  gsap.timeline()
+    .to(texts, { yPercent: -70, opacity: 0, duration: .2, stagger: .025, ease: 'power2.in' })
+    .add(fill)
+    .fromTo(texts, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .5, stagger: .035, ease: 'power3.out' });
+}
+const langs = $$('[data-lang]'), pieces = $$('[data-piece]'), swatches = $$('[data-color]');
+function showSwatches() {
+  const shoe = pick.piece === 'shoe';
+  swatches.forEach(b => {
+    b.hidden = (b.dataset.for === 'shoe') !== shoe;
+    b.setAttribute('aria-pressed', String(b.dataset.color === (shoe ? pick.shoe : pick.cloth)));
+  });
+}
 langs.forEach(b => b.addEventListener('click', () => { pick.lang = b.dataset.lang; press(langs, b); rewrite(); }));
-pieces.forEach(b => b.addEventListener('click', () => { pick.piece = b.dataset.piece; press(pieces, b); $('#model img').src = `img/${pick.piece}.webp`; if (shop) shop.show(pick.piece); rewrite(); }));
-colors.forEach(b => b.addEventListener('click', () => { pick.color = b.dataset.color.split(' '); press(colors, b); if (shop) shop.color(...pick.color); }));
+pieces.forEach(b => b.addEventListener('click', () => {
+  pick.piece = b.dataset.piece;
+  press(pieces, b);
+  $('#model img').src = `img/${pick.piece}.webp`;
+  showSwatches();
+  if (shop) shop.show(pick.piece);
+  rewrite();
+}));
+swatches.forEach(b => b.addEventListener('click', () => {
+  const c = b.dataset.color;
+  if (b.dataset.for === 'shoe') { pick.shoe = c; shop?.color('shoe', +c); } else { pick.cloth = c; shop?.color('shirt', c); shop?.color('dress', c); }
+  showSwatches();
+}));
+showSwatches();
 
 // ---------- Scroll motion ----------
+const shots = $$('.shot');
+const watch = new IntersectionObserver(list => list.forEach(e => {
+  if (e.isIntersecting) change(shots.indexOf(e.target));
+}), { rootMargin: '-50% 0px -50% 0px' });
+function change(i) {
+  $$('.still').forEach((s, n) => {
+    if (n <= i + 1) s.querySelectorAll('[data-src]').forEach(q => { q[q.tagName === 'IMG' ? 'src' : 'srcset'] = q.dataset.src; q.removeAttribute('data-src'); });
+    s.classList.toggle('now', n === i);
+  });
+}
+shots.forEach(s => watch.observe(s));
 if (!still) {
-  gsap.from('.benefit', { y: 48, opacity: 0, duration: .7, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.benefits', start: 'top 75%' } });
-  gsap.fromTo('#product', { rotate: -3, y: 40 }, { rotate: 1, y: -10, ease: 'none', scrollTrigger: { trigger: '.demo', start: 'top bottom', end: 'center center', scrub: .6 } });
+  shots.slice(1).forEach(s => gsap.from(s.querySelectorAll('h2, p'), { y: 60, opacity: 0, stagger: .1, ease: 'none', scrollTrigger: { trigger: s, start: 'top 42%', end: 'top 6%', scrub: .4 } }));
+  gsap.from('#store', { y: 120, rotateX: 14, scale: .94, transformOrigin: '50% 0', ease: 'none', scrollTrigger: { trigger: '#store', start: 'top bottom', end: 'top 35%', scrub: .6 } });
+  $$('.row').forEach((r, i) => gsap.fromTo(r, { xPercent: i % 2 ? -30 : 0 }, { xPercent: i % 2 ? 0 : -30, ease: 'none', scrollTrigger: { trigger: '.words', start: 'top bottom', end: 'bottom top', scrub: .6 } }));
+  gsap.fromTo('.tag', { rotate: -9 }, { rotate: 3, ease: 'none', scrollTrigger: { trigger: '.buy', start: 'top bottom', end: 'center center', scrub: 1.4 } });
 }
 
-// ---------- 3D: loaded once, after the page is ready and when a scene is near the screen ----------
+// ---------- 3D: loaded after the page is ready ----------
 // Without a graphics chip 3D would freeze the page, so those devices keep the pictures. ?3d forces it.
 function hasGraphicsChip() {
   const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
@@ -59,7 +92,8 @@ function hasGraphicsChip() {
   if (lose) lose.loseContext();
   return !/swiftshader|llvmpipe|softpipe|basic render/i.test(name);
 }
-const canDo3D = location.search === '?3d' || hasGraphicsChip();
+// A file opened from the disk cannot read the models, so it also keeps the pictures
+const canDo3D = location.protocol !== 'file:' && (location.search === '?3d' || hasGraphicsChip());
 let loading = null;
 const load3D = () => loading || (loading = new Promise((ok, fail) => {
   const s = document.createElement('script');
@@ -69,13 +103,13 @@ const load3D = () => loading || (loading = new Promise((ok, fail) => {
   document.head.append(s);
 }));
 const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
-function whenNear(box, start) {
+function whenNear(box, margin, start) {
   if (!canDo3D) return;
   new IntersectionObserver((list, io) => {
     if (!list[0].isIntersecting) return;
     io.disconnect();
-    idle(() => load3D().then(start).then(() => box.classList.add('on')).catch(() => {})); // without WebGL the picture stays
-  }, { rootMargin: '200px' }).observe(box);
+    idle(() => load3D().then(start).then(() => box.classList.add('on')).catch(() => {})); // on failure the pictures stay
+  }, { rootMargin: margin }).observe(box);
 }
 function pauseButton(button, view) {
   if (still) return;
@@ -87,12 +121,20 @@ function pauseButton(button, view) {
     view.pause(off);
   });
 }
-whenNear($('#globe'), m => pauseButton($('#pause'), m.hero($('#globe'), gsap, still)));
-whenNear($('#model'), m => {
-  shop = m.shop($('#model'), gsap, still);
-  shop.color(...pick.color);
-  shop.write(COPY[pick.lang].hi);
-  shop.show(pick.piece);
-  pauseButton($('#pause2'), shop);
-  $('#colors').hidden = false;
+whenNear($('#stage'), '0px', async m => {
+  const view = await m.film($('#stage'), gsap, still);
+  view.follow(ScrollTrigger, $('#shots'));
+  view.intro();
+  pauseButton($('#pause'), view);
+});
+whenNear($('#model'), '600px', async m => {
+  const view = await m.shop($('#model'), gsap, still);
+  view.color('shoe', +pick.shoe);
+  view.color('shirt', pick.cloth);
+  view.color('dress', pick.cloth);
+  view.write(COPY[pick.lang].hi);
+  view.show(pick.piece);
+  shop = view;
+  pauseButton($('#pause2'), view);
+  $('#colors').hidden = $('#print').hidden = false;
 });

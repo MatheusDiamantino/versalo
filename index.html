@@ -17,104 +17,125 @@
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(font.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--ink:#17133a;--soft:#575276;--line:#dcd9ee;--brand:#4a35d9;--night:#130c38;--lilac:#b9a8ff;--bg:#f7f6fd;--bad:#b3203a;--good:#116149}
+:root{--ink:#17133a;--soft:#575276;--line:#dcd9ee;--brand:#4a35d9;--night:#0b0624;--lilac:#b9a8ff;--mist:#cfc8f3;--bg:#f5f4fc;--bad:#b3203a;--good:#116149}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font:1.0625rem/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
-.wrap{max-width:1140px;margin-inline:auto;padding-inline:20px}
+body{margin:0;font:1.0625rem/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--night)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:24px}
 h1,h2,h3,p{margin:0}
-h1,h2{line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
-h1{font-size:clamp(2.75rem,7.4vw,5.4rem);font-weight:800}
-h2{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:750}
-h3{font-size:1.25rem;line-height:1.3}
+h1,h2{line-height:1;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,7vw,6.2rem);font-weight:800}
+h2{font-size:clamp(2.1rem,5vw,4.2rem);font-weight:780}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #8f7dff;outline-offset:3px}
-.btn{display:inline-block;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;padding:15px 24px;text-decoration:none;cursor:pointer}
+[hidden]{display:none!important}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;padding:16px 26px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:#3825b8}
-.top{background:var(--night);color:#fff}
-.top .btn{background:var(--lilac);color:var(--night)}
-.top .btn:hover{background:#d2c7ff}
-header{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
+.btn:active{transform:scale(.98)}
+.film{position:relative;color:#fff;background:var(--night)}
+.film .btn{background:#fff;color:var(--night)}
+.film .btn:hover{background:var(--lilac)}
+header{position:absolute;inset:0 0 auto;z-index:3}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:24px}
 header a{color:#fff;padding:8px 0}
-.logo{font-weight:800;font-size:1.35rem;letter-spacing:-.03em}
-.hero{display:grid;gap:12px;padding-block:32px 40px}
-.hero p{font-size:1.2rem;color:#cfc8f3;margin:22px 0 30px;max-width:34ch}
-.stage{position:relative;min-width:0}
-#globe{height:min(104vw,430px);margin-inline:-20px;touch-action:pan-y;cursor:grab;background:radial-gradient(circle at 50% 50%,#33248a 0,#1f1458 34%,transparent 62%)}
-#globe:active{cursor:grabbing}
-canvas{display:block;opacity:0;transition:opacity .6s}
-.on canvas{opacity:1}
-#pause,#pause2{position:absolute;right:0;bottom:0;background:none;border:1px solid #5d50a8;border-radius:9px;color:#cfc8f3;padding:9px 13px;font-size:.9rem;cursor:pointer}
-#pause2{right:10px;bottom:10px;border-color:#a8a2cc;color:var(--soft);background:#fff}
-.demo{display:grid;gap:44px;padding-block:88px}
-.demo>*{min-width:0}
-.demo p.lead{color:var(--soft);margin:16px 0 26px;max-width:46ch}
+.logo{font-weight:800;font-size:1.45rem;letter-spacing:-.04em}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,#05021499 100%)}
+.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.still.now img{opacity:1}
+canvas{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.on>canvas{opacity:1}
+.on .still{visibility:hidden;transition:visibility 0s .9s}
+#pause,#pause2{position:absolute;right:24px;bottom:24px;z-index:2;background:#0b0624b3;border:1px solid #6a5fb0;border-radius:9px;color:var(--mist);padding:10px 14px;font-size:.9rem;cursor:pointer;pointer-events:auto}
+#shots{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+#shots a{pointer-events:auto}
+.shot{min-height:100vh;min-height:100svh;display:flex;align-items:center;margin-bottom:45vh}
+.shot:last-child{margin-bottom:0}
+.shot .text{max-width:33rem}
+.shot p{font-size:1.25rem;line-height:1.5;color:var(--mist);margin-top:24px;max-width:34ch}
+.shot .btn{margin-top:32px}
+.shot.right .wrap{display:flex;justify-content:flex-end}
+.shot .wrap{width:100%}
+.shop{background:var(--bg);padding-block:120px;perspective:1400px;overflow:clip}
+.shop .lead{color:var(--soft);font-size:1.15rem;margin:20px 0 32px;max-width:46ch}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{background:#fff;border:1px solid #a8a2cc;border-radius:10px;padding:10px 15px;cursor:pointer}
+.chips button{background:#fff;border:1px solid #a8a2cc;border-radius:10px;padding:10px 16px;cursor:pointer}
 .chips button:hover{border-color:var(--brand)}
 .chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-#product{width:min(100%,430px);margin-inline:auto;background:#fff;border-radius:22px;padding:16px;box-shadow:0 30px 60px -30px #2a1c7a66}
-.view{position:relative;border-radius:12px;background:radial-gradient(circle at 50% 40%,#f2f4ff,#cdd8ff);overflow:hidden}
-#model{position:relative;height:360px;touch-action:pan-y;cursor:grab}
+#store{margin-top:28px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 50px 90px -50px #2a1c7a80,0 0 0 1px var(--line)}
+.bar{display:flex;gap:24px;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden}
+.bar b{font-size:1.2rem;letter-spacing:-.02em;margin-inline-end:auto}
+[data-t]{display:inline-block}
+.item{display:grid}
+.view{position:relative;min-width:0;background:radial-gradient(circle at 50% 42%,#fff,#dcdcf6 62%,#c6c6ec)}
+#model{position:relative;height:min(100vw,440px);touch-action:pan-y;cursor:grab}
 #model:active{cursor:grabbing}
-#globe{position:relative}
-#globe img,#model img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
-#globe canvas,#model canvas{position:absolute;inset:0}
-#globe.on img,#model.on img{opacity:0}
-[hidden]{display:none!important}
-#p-copy{padding:18px 6px 6px;min-height:172px}
-.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
-.swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px #a8a2cc;cursor:pointer;padding:0}
+#model img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}
+#model.on img{opacity:0}
+#pause2{right:16px;bottom:16px;background:#fff;color:var(--soft);border-color:#a8a2cc}
+.info{padding:32px 26px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;min-height:380px}
+.name{font-size:clamp(1.8rem,3.4vw,2.9rem);font-weight:780;line-height:1.08;letter-spacing:-.03em}
+.info .about{color:var(--soft);font-size:1.1rem;min-height:3.1em}
+.sizes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sizes i{font-style:normal;border:1px solid var(--line);border-radius:8px;padding:6px 13px}
+.add{display:block;width:100%;background:var(--ink);color:#fff;font-weight:700;text-align:center;border-radius:12px;padding:16px;overflow:hidden}
+.under{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:24px;align-items:center;justify-content:space-between}
+#colors{display:flex;gap:12px}
+.swatch{width:44px;height:44px;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 1px #a8a2cc;cursor:pointer;padding:0}
 .swatch[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-#p-name{font-weight:750;font-size:1.3rem;line-height:1.25}
-#p-text{color:var(--soft);margin:6px 0 16px}
-#p-cta{display:block;background:var(--ink);color:#fff;font-weight:650;text-align:center;border-radius:10px;padding:12px}
-.benefits{background:#fff;padding-block:88px;border-block:1px solid var(--line)}
-.grid{display:grid;gap:36px;margin-top:44px}
-.benefit{border-top:3px solid var(--brand);padding-top:18px}
-.benefit p{color:var(--soft);margin-top:8px}
-.buy{display:grid;gap:28px;padding-block:88px}
-.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
-.card h2{font-size:2rem}
-.plan{background:var(--night);border-color:var(--night);color:#fff}
-.price{font-size:4.4rem;line-height:1.1;font-weight:800;letter-spacing:-.05em;margin:18px 0}
-.price small{font-size:1.05rem;font-weight:500;letter-spacing:0;color:#cfc8f3}
-.plan ul{margin:0;padding-left:20px;color:#cfc8f3}
-.plan li{margin:8px 0}
-label{display:block;font-weight:650;margin:18px 0 6px}
-input{width:100%;background:#fff;padding:13px 14px;border:1px solid #8b86a8;border-radius:10px}
+.words{background:var(--night);color:#fff;padding-block:120px;overflow:hidden}
+.rows{margin-top:56px;display:grid;gap:6px;direction:ltr}
+.row{display:flex;gap:.55em;width:max-content;white-space:nowrap;font-size:clamp(2.4rem,7vw,6rem);line-height:1.25;font-weight:800;letter-spacing:-.03em;will-change:transform}
+.row span:nth-child(3n+1){color:var(--lilac)}
+.row span:nth-child(3n+2){color:#7f9dff}
+.buy{background:var(--bg);overflow-x:clip}
+.buy .wrap{display:grid;gap:56px;padding-block:120px}
+.tag{position:relative;justify-self:center;width:min(88%,400px);filter:drop-shadow(0 30px 40px #2a1c7a4d);transform-origin:50% 0}
+.tag::before{content:"";position:absolute;left:50%;top:-150px;width:2px;height:186px;background:#8a80c4}
+.paper{background:var(--brand);color:#fff;padding:92px 36px 40px;border-radius:0 0 20px 20px;clip-path:polygon(24% 0,76% 0,100% 74px,100% 100%,0 100%,0 74px);-webkit-mask:radial-gradient(circle at 50% 42px,transparent 13px,#000 14px);mask:radial-gradient(circle at 50% 42px,transparent 13px,#000 14px)}
+.paper h2{font-size:1.9rem}
+.price{font-size:6.6rem;line-height:1;font-weight:800;letter-spacing:-.06em;margin:14px 0 22px}
+.price small{font-size:1.1rem;font-weight:500;letter-spacing:0;color:#dcd6ff}
+.paper ul{margin:0;padding:20px 0 0;list-style:none;border-top:1px dashed #a99cff}
+.paper li{padding:5px 0}
+.sign{align-self:center;max-width:520px;width:100%}
+label{display:block;font-weight:650;margin:22px 0 6px}
+input{width:100%;background:#fff;padding:15px 16px;border:1px solid #8b86a8;border-radius:12px}
 input[aria-invalid=true]{border-color:var(--bad)}
 .err{color:var(--bad);font-size:.95rem;margin-top:6px}
 .err:empty{display:none}
-form .btn{width:100%;margin-top:22px}
-.ok:not(:empty){margin-top:14px}
-.ok{color:var(--good);font-size:1.15rem;font-weight:650}
-footer{padding-block:28px;color:var(--soft);font-size:.95rem;border-top:1px solid var(--line)}
-@media(min-width:860px){.hero{grid-template-columns:1fr 1.05fr;align-items:center;padding-block:24px 64px}#globe{height:560px;margin-inline:0}.demo{grid-template-columns:1.1fr 1fr;align-items:center;padding-block:130px}.grid{grid-template-columns:repeat(3,1fr)}.buy{grid-template-columns:1fr 1.15fr;padding-block:120px}}
+form .btn{width:100%;margin-top:26px}
+.ok:not(:empty){margin-top:20px}
+.ok{color:var(--good);font-size:1.25rem;font-weight:650}
+footer{background:var(--bg);padding-block:28px;color:var(--soft);font-size:.92rem;border-top:1px solid var(--line)}
+footer a{color:inherit}
+@media(max-width:859px){.shot{align-items:flex-start;padding-top:104px}.shot p{font-size:1.1rem;margin-top:16px}.shot .btn{margin-top:22px}.shot.right .wrap{display:block}.shop,.words{padding-block:88px}.buy .wrap{padding-block:150px 88px}.bar{gap:16px;font-size:.92rem;padding:16px 20px}#stage::before{content:"";position:absolute;inset:0 0 40%;z-index:1;background:linear-gradient(#0b0624e6 30%,transparent);pointer-events:none}}
+@media(min-width:860px){.item{grid-template-columns:1.35fr 1fr}#model{height:600px}.info{padding:48px}.buy .wrap{grid-template-columns:1fr 1.2fr;padding-block:170px 140px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="top">
-<header class="wrap"><span class="logo">Versalo</span><a href="#signup">Sign up</a></header>
-<section class="wrap hero">
-<div>
-<h1>Sell in 30 languages by Friday</h1>
-<p>Versalo translates your whole Shopify store in one click, so new customers can read it before they buy.</p>
-<a class="btn" href="#signup">Translate my store</a>
-</div>
-<div class="stage">
-<div id="globe" role="img" aria-label="A 3D dress with the words Buy now in 30 languages moving around it"><img src="img/hero.webp" alt="" width="900" height="900"></div>
+<div class="film">
+<header><div class="wrap"><span class="logo">Versalo</span><a href="#signup">Sign up</a></div></header>
+<div id="stage" role="img" aria-label="3D film: a trainer, a T-shirt and a dress in a dark studio, with the words Buy now changing language">
+<picture class="still now"><source media="(max-width:859px)" srcset="img/shot-0-m.webp"><img src="img/shot-0.webp" alt="" fetchpriority="high"></picture>
+<picture class="still"><source media="(max-width:859px)" data-src="img/shot-1-m.webp"><img data-src="img/shot-1.webp" alt=""></picture>
+<picture class="still"><source media="(max-width:859px)" data-src="img/shot-2-m.webp"><img data-src="img/shot-2.webp" alt=""></picture>
+<picture class="still"><source media="(max-width:859px)" data-src="img/shot-3-m.webp"><img data-src="img/shot-3.webp" alt=""></picture>
 <button id="pause" type="button" aria-pressed="false" hidden>Pause motion</button>
 </div>
-</section>
+<div id="shots">
+<section class="shot"><div class="wrap"><div class="text"><h1>Sell in 30 languages by Friday</h1><p>Versalo translates your whole Shopify store in one click, so new customers can read it before they buy.</p><a class="btn" href="#signup">Translate my store</a></div></div></section>
+<section class="shot right"><div class="wrap"><div class="text"><h2>One click, whole store</h2><p>Products, menus and pages are translated together. You do not copy text from one tab to another.</p></div></div></section>
+<section class="shot"><div class="wrap"><div class="text"><h2>You keep the final word</h2><p>Change any translation when a product name or a phrase needs your own voice.</p></div></div></section>
+<section class="shot right"><div class="wrap"><div class="text"><h2>New products included</h2><p>Add a product in your main language and Versalo prepares the other versions for you.</p></div></div></section>
+</div>
 </div>
 <main>
-<section class="wrap demo">
-<div>
-<h2>Same clothes, new customer</h2>
-<p class="lead">Pick a language and a product. The name, the text and even the print on the T&#8209;shirt change with it.</p>
-<div class="chips" role="group" aria-label="Language of the product card">
+<section class="shop"><div class="wrap">
+<h2>Try it on this store</h2>
+<p class="lead">Pick a language. The menu, the product and the button all change together<span id="print" hidden>, and so does the print on the T&#8209;shirt</span>.</p>
+<div class="chips" role="group" aria-label="Language of the sample store">
 <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
 <button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
 <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
@@ -123,42 +144,38 @@ footer{padding-block:28px;color:var(--soft);font-size:.95rem;border-top:1px soli
 <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
 <button type="button" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
 </div>
-<div class="chips pick" role="group" aria-label="Product">
-<button type="button" data-piece="dress" aria-pressed="true">Dress</button>
+<div id="store" lang="en">
+<div class="bar"><b>Nora</b><span data-t="n0">New in</span><span data-t="n1">Clothing</span><span data-t="n2">Shoes</span><span data-t="n3">Bag</span></div>
+<div class="item">
+<div class="view"><div id="model" role="img" aria-label="3D model of the chosen product. Drag to turn it."><img src="img/shoe.webp" alt="" width="800" height="800" loading="lazy"></div><button id="pause2" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+<div class="info" aria-live="polite"><p class="name"><span data-t="name">Everyday trainer</span></p><p class="about"><span data-t="text">Light mesh and a soft sole, made for long walks.</span></p><div class="sizes"><span data-t="size">Size</span><i>S</i><i>M</i><i>L</i></div><div class="add"><span data-t="cta">Add to bag</span></div></div>
+</div>
+</div>
+<div class="under">
+<div class="chips" role="group" aria-label="Product">
+<button type="button" data-piece="shoe" aria-pressed="true">Trainer</button>
 <button type="button" data-piece="shirt" aria-pressed="false">T-shirt</button>
-<button type="button" data-piece="cap" aria-pressed="false">Cap</button>
+<button type="button" data-piece="dress" aria-pressed="false">Dress</button>
 </div>
-<div class="pick" id="colors" role="group" aria-label="Color" hidden>
-<button class="swatch" type="button" data-color="#6a55f2 #cabfff" style="background:#6a55f2" aria-label="Violet" aria-pressed="true"></button>
-<button class="swatch" type="button" data-color="#2f7bea #cfe2ff" style="background:#2f7bea" aria-label="Blue" aria-pressed="false"></button>
-<button class="swatch" type="button" data-color="#e8577e #ffd3df" style="background:#e8577e" aria-label="Pink" aria-pressed="false"></button>
-<button class="swatch" type="button" data-color="#2b2748 #9d93d6" style="background:#2b2748" aria-label="Ink" aria-pressed="false"></button>
-</div>
-</div>
-<div id="product">
-<div class="view"><div id="model" role="img" aria-label="3D model of the chosen product. Drag to turn it.">
-<img src="img/dress.webp" alt="" width="720" height="720" loading="lazy"></div><button id="pause2" type="button" aria-pressed="false" hidden>Pause motion</button></div>
-<div id="p-copy" lang="en" aria-live="polite"><p id="p-name">Linen summer dress</p><p id="p-text">Light, soft and easy to wash.</p><span id="p-cta">Add to cart</span></div>
-</div>
-</section>
-<section class="benefits">
-<div class="wrap">
-<h2>Your store, ready for new markets</h2>
-<div class="grid">
-<div class="benefit"><h3>One click, whole store</h3><p>Products, menus and pages are translated together. You do not copy text from one tab to another.</p></div>
-<div class="benefit"><h3>You keep the final word</h3><p>Change any translation when a product name or a phrase needs your own voice.</p></div>
-<div class="benefit"><h3>New products included</h3><p>Add a product in your main language and Versalo prepares the other versions for you.</p></div>
+<div id="colors" role="group" aria-label="Color" hidden>
+<button class="swatch" type="button" data-for="shoe" data-color="0" style="background:#1f74ad" aria-label="Blue"></button>
+<button class="swatch" type="button" data-for="shoe" data-color="1" style="background:#dba3b6" aria-label="Pink"></button>
+<button class="swatch" type="button" data-for="shoe" data-color="2" style="background:#b9b9bd" aria-label="Gray"></button>
+<button class="swatch" type="button" data-for="cloth" data-color="#5b45ea" style="background:#5b45ea" aria-label="Violet"></button>
+<button class="swatch" type="button" data-for="cloth" data-color="#2f6fe0" style="background:#2f6fe0" aria-label="Blue"></button>
+<button class="swatch" type="button" data-for="cloth" data-color="#d8456f" style="background:#d8456f" aria-label="Pink"></button>
+<button class="swatch" type="button" data-for="cloth" data-color="#2b2748" style="background:#2b2748" aria-label="Ink"></button>
 </div>
 </div>
-</section>
-<section class="wrap buy" id="signup">
-<div class="card plan">
-<h2>Starter</h2>
-<p class="price">$19<small>/month</small></p>
-<ul><li>One Shopify store</li><li>All 30 languages</li><li>Edit every translation</li></ul>
-</div>
-<div class="card">
-<h2>Start with your store</h2>
+</div></section>
+<section class="words"><div class="wrap"><h2>One button, 30 languages</h2></div><div class="rows">
+<div class="row"><span lang="en">Buy now</span><span lang="fr">Acheter</span><span lang="nl">Nu kopen</span><span lang="no">Kjøp nå</span><span lang="cs">Koupit</span><span lang="ro">Cumpără acum</span><span lang="tr">Hemen al</span><span lang="ar">اشترِ الآن</span><span lang="th">ซื้อเลย</span><span lang="ja">今すぐ購入</span></div>
+<div class="row"><span lang="es">Comprar ahora</span><span lang="de">Jetzt kaufen</span><span lang="sv">Köp nu</span><span lang="fi">Osta nyt</span><span lang="sk">Kúpiť</span><span lang="bg">Купи сега</span><span lang="uk">Купити зараз</span><span lang="he">קנו עכשיו</span><span lang="vi">Mua ngay</span><span lang="ko">지금 구매</span></div>
+<div class="row"><span lang="pt">Comprar agora</span><span lang="it">Acquista ora</span><span lang="da">Køb nu</span><span lang="pl">Kup teraz</span><span lang="hu">Vásárlás</span><span lang="el">Αγορά τώρα</span><span lang="hr">Kupi odmah</span><span lang="hi">अभी खरीदें</span><span lang="id">Beli sekarang</span><span lang="zh">立即购买</span></div>
+</div></section>
+<section class="buy" id="signup"><div class="wrap">
+<div class="tag"><div class="paper"><h2>Starter</h2><p class="price">$19<small>/month</small></p><ul><li>One Shopify store</li><li>All 30 languages</li><li>Edit every translation</li></ul></div></div>
+<div class="sign"><h2>Start with your store</h2>
 <form id="form" novalidate>
 <label for="name">Name</label>
 <input id="name" name="name" autocomplete="name" aria-describedby="name-err">
@@ -170,9 +187,9 @@ footer{padding-block:28px;color:var(--soft);font-size:.95rem;border-top:1px soli
 </form>
 <p class="ok" id="ok" role="status" tabindex="-1"></p>
 </div>
-</section>
+</div></section>
 </main>
-<footer><div class="wrap">Versalo is a fictional product, made for a work sample. This form does not send or store your data.</div></footer>
+<footer><div class="wrap">Versalo is a fictional product, made for a work sample. This form does not send or store your data. Trainer model: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe">Materials Variants Shoe</a> &copy; 2021 Shopify, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, compressed for the web.</div></footer>
 <script>
 const form = document.getElementById('form');
 const fields = {
