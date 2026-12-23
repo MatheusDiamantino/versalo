@@ -98,7 +98,7 @@ const canDo3D = location.protocol !== 'file:' && (location.search === '?3d' || h
 let loading = null;
 const load3D = () => loading || (loading = new Promise((ok, fail) => {
   const s = document.createElement('script');
-  s.src = 'js/scene.js';
+  s.src = 'js/scene.js?3';
   s.onload = () => ok(window.VersaloScene);
   s.onerror = fail;
   document.head.append(s);
